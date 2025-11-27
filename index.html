@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <title>Μαθηματικές Πράξεις</title>
+</head>
+<body>
+
+    <h1>Απλές Μαθηματικές Πράξεις</h1>
+
+    <input type="number" id="num1" placeholder="Αριθμός 1">
+    <input type="number" id="num2" placeholder="Αριθμός 2">
+
+    <br><br>
+
+    <button onclick="calculate('+')">+</button>
+    <button onclick="calculate('-')">-</button>
+    <button onclick="calculate('*')">*</button>
+    <button onclick="calculate('/')">/</button>
+
+    <h2>Αποτέλεσμα: <span id="result">---</span></h2>
+
+    <script>
+        function calculate(operation) {
+            let n1 = parseFloat(document.getElementById("num1").value);
+            let n2 = parseFloat(document.getElementById("num2").value);
+            let result;
+
+            if (isNaN(n1) || isNaN(n2)) {
+                document.getElementById("result").textContent = "Δώσε δύο αριθμούς!";
+                return;
+            }
+
+            switch (operation) {
+                case '+': result = n1 + n2; break;
+                case '-': result = n1 - n2; break;
+                case '*': result = n1 * n2; break;
+                case '/':
+                    result = (n2 !== 0) ? n1 / n2 : "Δεν γίνεται /0!";
+                    break;
+            }
+
+            document.getElementById("result").textContent = result;
+        }
+    </script>
+
+</body>
+</html>
